@@ -12,7 +12,7 @@ if (isset($_POST['btn_valider'])) {
 
     // 4. Préparation de la requête SQL (Sécurité maximale)
     $sql = "INSERT INTO etudiants (nom, prenom, filiere_id) VALUES (:nom, :prenom, :filiere_id)";
-    $stmt = $pdo->prepare($sql);
+    $stmt = $conn->prepare($sql);
 
     // 5. Exécution de la requête avec liaison des paramètres
     $stmt->execute([

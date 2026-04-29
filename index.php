@@ -11,7 +11,7 @@ $sql_select = "SELECT etudiants.id, etudiants.nom, etudiants.prenom, filieres.no
                INNER JOIN filieres ON etudiants.filiere_id = filieres.id";
 
 // 5. Exécution de la requête
-$requete_etudiants = $pdo->query($sql_select);
+$requete_etudiants = $conn->query($sql_select);
 
 // 6. Récupération des résultats
 $liste_etudiants = $requete_etudiants->fetchAll(PDO::FETCH_ASSOC);
@@ -72,14 +72,14 @@ $liste_etudiants = $requete_etudiants->fetchAll(PDO::FETCH_ASSOC);
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($liste_etudiants as $e): ?>
+                <?php foreach ($liste_etudiants as $le): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($e['nom']); ?></td>
-                    <td><?php echo htmlspecialchars($e['prenom']); ?></td>
-                    <td><?php echo htmlspecialchars($e['nom_filiere']); ?></td>
+                    <td><?php echo htmlspecialchars($le['nom']); ?></td>
+                    <td><?php echo htmlspecialchars($le['prenom']); ?></td>
+                    <td><?php echo htmlspecialchars($le['nom_filiere']); ?></td>
                     <td>
-                        <a href="update.php?id=<?php echo $e['id']; ?>" class="btn-edit">Modifier</a>
-                        <a href="delete.php?id=<?php echo $e['id']; ?>" class="btn-delete">Supprimer</a>
+                        <a href="update.php?id=<?php echo $le['id']; ?>" class="btn-edit">Modifier</a>
+                        <a href="delete.php?id=<?php echo $le['id']; ?>" class="btn-delete">Supprimer</a>
                     </td>
                 </tr>
                 <?php endforeach; ?>

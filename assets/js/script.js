@@ -22,3 +22,23 @@ form.addEventListener('submit', function(event) {
         alert("Attention : Le nom et le prénom doivent être remplis !");
     }
 });
+
+// 1. Sélection de tous les boutons ayant la classe 'btn-delete'
+const boutonsSupprimer = document.querySelectorAll('.btn-delete');
+
+// 2. On parcourt chaque bouton trouvé
+boutonsSupprimer.forEach(bouton => {
+    
+    // 3. On écoute le clic sur le bouton
+    bouton.addEventListener('click', function(evenement) {
+        
+        // 4. Boîte de dialogue de confirmation
+        const confirmation = confirm("Êtes-vous sûr de vouloir supprimer cet étudiant ?");
+        
+        // 5. Si l'utilisateur clique sur 'Annuler'
+        if (confirmation === false) {
+            // 6. On bloque l'action par défaut (qui est de suivre le lien)
+            evenement.preventDefault();
+        }
+    });
+});
