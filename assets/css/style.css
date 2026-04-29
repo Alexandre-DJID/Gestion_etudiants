@@ -61,3 +61,42 @@ button {
 button:hover {
     background-color: #218838;
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Supprime les espaces entre les bordures */
+    margin-top: 20px;
+    background-color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd; /* Ligne de séparation horizontale */
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+tr:hover {
+    background-color: #f1f1f1; /* Effet visuel au survol de la souris */
+}
+
+.btn-edit, .btn-delete {
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 3px;
+    font-size: 13px;
+    color: white;
+}
+
+.btn-edit { background-color: #007bff; }
+.btn-delete { background-color: #dc3545; }
+
+hr {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}

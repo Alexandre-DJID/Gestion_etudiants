@@ -5,6 +5,16 @@ require_once 'db.php';
 $requete = $conn->query("SELECT * FROM filieres");
 // 3. Stockage des résultats dans un tableau
 $filieres = $requete->fetchAll(PDO::FETCH_ASSOC);
+// 4. Préparation de la requête avec Jointure (Partie 8.1)
+$sql_select = "SELECT etudiants.id, etudiants.nom, etudiants.prenom, filieres.nom AS nom_filiere 
+               FROM etudiants 
+               INNER JOIN filieres ON etudiants.filiere_id = filieres.id";
+
+// 5. Exécution de la requête
+$requete_etudiants = $pdo->query($sql_select);
+
+// 6. Récupération des résultats
+$liste_etudiants = $requete_etudiants->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -49,7 +59,34 @@ $filieres = $requete->fetchAll(PDO::FETCH_ASSOC);
 
             <button type="submit" name="btn_valider">Enregistrer l'étudiant</button>
         </form>
+        <hr> <!-- Une ligne de séparation -->
+        <h2>Liste des Étudiants</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Filière</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($liste_etudiants as $e): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($e['nom']); ?></td>
+                    <td><?php echo htmlspecialchars($e['prenom']); ?></td>
+                    <td><?php echo htmlspecialchars($e['nom_filiere']); ?></td>
+                    <td>
+                        <a href="update.php?id=<?php echo $e['id']; ?>" class="btn-edit">Modifier</a>
+                        <a href="delete.php?id=<?php echo $e['id']; ?>" class="btn-delete">Supprimer</a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
     </div>
+    <script src="assets/js/script.js"></script>
 
 </body>
 </html>
