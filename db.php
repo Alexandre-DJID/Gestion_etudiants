@@ -17,6 +17,6 @@ try {
     
 } catch(PDOException $e) {
     //  gestion de l'échec de connexion
-    echo "Connection failed: " . $e->getMessage();
+    die("Connection failed: " . $e->getMessage());
 }
 ?>

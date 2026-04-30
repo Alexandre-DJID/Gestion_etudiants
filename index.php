@@ -8,7 +8,7 @@ $filieres = $requete->fetchAll(PDO::FETCH_ASSOC);
 // 4. Préparation de la requête avec Jointure (Partie 8.1)
 $sql_select = "SELECT etudiants.id, etudiants.nom, etudiants.prenom, filieres.nom AS nom_filiere 
                FROM etudiants 
-               INNER JOIN filieres ON etudiants.filiere_id = filieres.id";
+               INNER JOIN filieres ON etudiants.id_filiere = filieres.id";
 
 // 5. Exécution de la requête
 $requete_etudiants = $conn->query($sql_select);
@@ -22,47 +22,48 @@ $liste_etudiants = $requete_etudiants->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Gestion des Étudiants</title>
-    <!-- On lie le fichier CSS comme demandé dans la consigne -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
     <div class="container">
-        <h1>Ajouter un Étudiant</h1>
+        <div class="card-block">
+            <h1>Ajouter un Étudiant</h1>
 
-        <!-- Formulaire vers traitement.php avec la méthode POST -->
-        <form action="traitement.php" method="POST" id="formAjout">
-            
-            <div class="form-group">
-                <label for="nom">Nom :</label>
-                <input type="text" name="nom" id="nom" placeholder="Saisir le nom">
-            </div>
+            <form action="traitement.php" method="POST" id="formAjout">
+                
+                <div class="form-group">
+                    <label for="nom">Nom :</label>
+                    <input type="text" name="nom" id="nom" placeholder="Saisir le nom">
+                </div>
 
-            <div class="form-group">
-                <label for="prenom">Prénom :</label>
-                <input type="text" name="prenom" id="prenom" placeholder="Saisir le prénom">
-            </div>
+                <div class="form-group">
+                    <label for="prenom">Prénom :</label>
+                    <input type="text" name="prenom" id="prenom" placeholder="Saisir le prénom">
+                </div>
 
-            <div class="form-group">
-                <label for="filiere">Filière :</label>
-                <select name="filiere_id" id="filiere">
-                    <option value="">-- Choisir une filière --</option>
-                    
-                    <?php foreach ($filieres as $filiere): ?>
-                        <option value="<?php echo $filiere['id']; ?>">
-                            <?php echo $filiere['nom']; ?>
-                        </option>
-                    <?php endforeach; ?>
-                    
-                </select>
-            </div>
+                <div class="form-group">
+                    <label for="filiere">Filière :</label>
+                    <select name="filiere_id" id="filiere">
+                        <option value="">-- Choisir une filière --</option>
+                        
+                        <?php foreach ($filieres as $filiere): ?>
+                            <option value="<?php echo $filiere['id']; ?>">
+                                <?php echo $filiere['nom']; ?>
+                            </option>
+                        <?php endforeach; ?>
+                        
+                    </select>
+                </div>
 
-            <button type="submit" name="btn_valider">Enregistrer l'étudiant</button>
-        </form>
-        <hr> <!-- Une ligne de séparation -->
-        <h2>Liste des Étudiants</h2>
+                <button type="submit" name="btn_valider">Enregistrer l'étudiant</button>
+            </form>
+        </div>
 
-        <table>
+        <div class="card-block card-block--list">
+            <h2>Liste des Étudiants</h2>
+
+            <table>
             <thead>
                 <tr>
                     <th>Nom</th>
@@ -85,6 +86,7 @@ $liste_etudiants = $requete_etudiants->fetchAll(PDO::FETCH_ASSOC);
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     </div>
     <script src="assets/js/script.js"></script>
 

@@ -11,7 +11,7 @@ if (isset($_POST['btn_valider'])) {
     $filiere_id = $_POST['filiere_id'];
 
     // 4. Préparation de la requête SQL (Sécurité maximale)
-    $sql = "INSERT INTO etudiants (nom, prenom, filiere_id) VALUES (:nom, :prenom, :filiere_id)";
+    $sql = "INSERT INTO etudiants (nom, prenom, id_filiere) VALUES (:nom, :prenom, :filiere_id)";
     $stmt = $conn->prepare($sql);
 
     // 5. Exécution de la requête avec liaison des paramètres
